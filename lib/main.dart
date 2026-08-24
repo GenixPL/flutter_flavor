@@ -1,24 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_flavor/my_app.dart';
 
-import 'home_screen.dart';
+import 'flavor.dart';
+import 'flavor_provider.dart';
 
 void main() {
-  runApp(const MyApp());
-}
+  final Flavor flavor = switch (appFlavor) {
+    'staging' => Flavor.staging,
+    'production' => Flavor.production,
+    _ => throw 'Unrecognised flavor!',
+  };
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        colorScheme: const ColorScheme.dark(
-          primary: Colors.grey,
-        ),
-        useMaterial3: true,
-      ),
-      home: const HomeScreen(),
-    );
-  }
+  runApp(
+    FlavorProvider(
+      flavor: flavor,
+      child: const MyApp(),
+    ),
+  );
 }
