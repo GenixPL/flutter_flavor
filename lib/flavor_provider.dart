@@ -12,7 +12,7 @@ class FlavorProvider extends InheritedWidget {
   final Flavor flavor;
 
   static Flavor of(BuildContext context) {
-    final FlavorProvider? result = context.dependOnInheritedWidgetOfExactType<FlavorProvider>();
+    final FlavorProvider? result = context.getInheritedWidgetOfExactType<FlavorProvider>();
     assert(result != null, 'No FlavorProvider found in context');
     return result!.flavor;
   }
