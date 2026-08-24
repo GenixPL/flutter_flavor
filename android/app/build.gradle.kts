@@ -32,6 +32,30 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // TODO(genix): add exmple with multiple dims
+    // Example with multiple dimensions:
+    //flavorDimensions += listOf("environment", "tier")
+    //
+    //productFlavors {
+    //    create("staging") { dimension = "environment" }
+    //    create("production") { dimension = "environment" }
+    //
+    //    create("free") { dimension = "tier" }
+    //    create("paid") { dimension = "tier" }
+    //}
+
+    flavorDimensions += "default"
+    productFlavors {
+        create("staging") {
+            dimension = "default"
+            applicationIdSuffix = ".staging"
+        }
+        create("production") {
+            dimension = "default"
+            applicationIdSuffix = ".production"
+        }
+    }
 }
 
 kotlin {
