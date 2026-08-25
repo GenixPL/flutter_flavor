@@ -1,0 +1,11 @@
+version: 1
+
+defaults:
+  android: "ic_launcher"
+  min_sdk_android: 21
+
+flavors:
+  staging:
+    image_path: "assets/app_icon/app_icon_staging.png"
+  production:
+    image_path: "assets/app_icon/app_icon_production.png"

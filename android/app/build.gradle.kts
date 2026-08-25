@@ -33,6 +33,10 @@ android {
         }
     }
 
+    buildFeatures {
+        resValues = true
+    }
+
     // TODO(genix): add exmple with multiple dims
     // Example with multiple dimensions:
     //flavorDimensions += listOf("environment", "tier")
@@ -50,10 +54,20 @@ android {
         create("staging") {
             dimension = "default"
             applicationIdSuffix = ".staging"
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Staging"
+            )
         }
         create("production") {
             dimension = "default"
             applicationIdSuffix = ".production"
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Production",
+            )
         }
     }
 }
