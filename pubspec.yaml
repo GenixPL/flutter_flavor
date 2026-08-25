@@ -22,3 +22,23 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Interesting thing, when running flavored app, and running it without
+  # a flavor it is possible that flutter will run some older build instead
+  # of crashing.
+  # It can crash like this:
+  # ```
+  # Error: Gradle build failed to produce an .apk file. It's likely that this
+  # file was generated under /Users/genix/Desktop/flutter_flavor/build,
+  # but the tool couldn't find it.
+  # ```
+  # or it can run the default flutter template app (even though its code
+  # doesn't exist anymore), at least that's what happened to me.
+  default-flavor: staging
+
+  assets:
+    - path: assets/app_icon/app_icon_production.png
+      flavors:
+        - production
+    - path: assets/app_icon/app_icon_staging.png
+      flavors:
+        - staging

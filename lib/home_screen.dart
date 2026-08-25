@@ -25,6 +25,23 @@ class _HomeScreenState extends State<HomeScreen> {
               'Flavor:\n'
               '${flavor.name}',
             ),
+            Image.asset(
+              switch (flavor) {
+                Flavor.staging => 'assets/app_icon/app_icon_staging.png',
+                Flavor.production => 'assets/app_icon/app_icon_production.png',
+              },
+              width: 100,
+              height: 100,
+            ),
+            const Text('wrong img:'),
+            Image.asset(
+              switch (flavor) {
+                Flavor.production => 'assets/app_icon/app_icon_staging.png',
+                Flavor.staging => 'assets/app_icon/app_icon_production.png',
+              },
+              width: 100,
+              height: 100,
+            ),
           ],
         ),
       ),
